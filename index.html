@@ -148,11 +148,17 @@
 
   /* Responsivo */
   @media(max-width:860px){
-    .menu-toggle{display:block;background:none;border:none;cursor:pointer}
-    .menu-toggle svg{width:30px;height:30px;stroke:var(--marinho)}
-    nav{position:fixed;inset:0 0 0 auto;width:78%;max-width:320px;background:#fff;transform:translateX(100%);transition:.3s;padding:90px 30px 30px;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+    header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;z-index:130}
+    .menu-toggle{display:flex;align-items:center;justify-content:center;background:none;border:1.5px solid #e3ddd0;border-radius:10px;width:46px;height:46px;cursor:pointer;position:relative;z-index:120}
+    .menu-toggle svg{width:26px;height:26px;stroke:var(--marinho)}
+    nav{position:fixed;top:0;right:0;bottom:0;width:84%;max-width:340px;height:100vh;height:100dvh;background:#fff;transform:translateX(105%);transition:transform .3s ease;padding:88px 22px 30px;box-shadow:-12px 0 40px rgba(0,0,0,.25);z-index:110;overflow-y:auto}
     nav.open{transform:translateX(0)}
-    nav ul{flex-direction:column;gap:22px}
+    nav ul{flex-direction:column;gap:12px}
+    nav ul li a{display:block;padding:15px 18px;border:1.5px solid #e3ddd0;border-radius:10px;background:var(--offwhite);color:var(--marinho);font-size:1.05rem;font-weight:700;box-shadow:0 2px 6px rgba(10,35,66,.06)}
+    nav ul li a:active,nav ul li a:hover{background:var(--marinho);color:#fff;border-color:var(--marinho)}
+    .menu-overlay{position:fixed;inset:0;background:rgba(8,24,48,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:105}
+    .menu-overlay.show{opacity:1;pointer-events:auto}
+    body.menu-aberto{overflow:hidden}
     .nav .nav-cta .btn{display:none}
     .sobre-grid,.areas-grid,.depo-grid,.contato-grid{grid-template-columns:1fr}
     .sobre-grid{gap:34px}
@@ -181,12 +187,14 @@
     </nav>
     <div class="nav-cta">
       <a class="btn btn-wa" href="https://wa.me/5519971590519?text=Ol%C3%A1%2C%20Dra.%20Tha%C3%ADs!%20Gostaria%20de%20uma%20orienta%C3%A7%C3%A3o%20jur%C3%ADdica." target="_blank" rel="noopener">WhatsApp</a>
-      <button class="menu-toggle" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <button class="menu-toggle" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <svg id="icoMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="icoFechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
       </button>
     </div>
   </div>
 </header>
+<div class="menu-overlay" id="menuOverlay"></div>
 
 <!-- HERO -->
 <section class="hero" id="inicio">
@@ -353,4 +361,11 @@
 </a>
 
 <script>document.getElementById('ano').textContent=new Date().getFullYear();
-document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').cl
+(function(){var m=document.getElementById('menu'),b=document.getElementById('menuBtn'),o=document.getElementById('menuOverlay'),i1=document.getElementById('icoMenu'),i2=document.getElementById('icoFechar');
+function set(open){m.classList.toggle('open',open);o.classList.toggle('show',open);document.body.classList.toggle('menu-aberto',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');i1.style.display=open?'none':'';i2.style.display=open?'':'none';}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});o.addEventListener('click',function(){set(false)});
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+</body>
+</html>
