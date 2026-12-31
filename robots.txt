@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thaisalvesadvocacia.com.br/sitemap.xml
